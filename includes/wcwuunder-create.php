@@ -109,7 +109,7 @@ if (!class_exists('WC_Wuunder_Create')) {
                 $description .= '- ' . $item['quantity'] . 'x ' . $item['name'] . "\r\n";
             }
 
-            if (3 !== count($dimensions)) {
+            if (!is_array($dimensions) || 3 !== count($dimensions)) {
                 $dimensions = array(null, null, null);
             }
 
